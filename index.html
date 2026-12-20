@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIT Bogotá · Consulta territorial</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="brand"><div class="brandmark">SIT</div><div><h1>Bogotá D.C.</h1><p>Sistema de Información Territorial</p></div></div><div class="top-right"><span class="version-meta">20 localidades · v1.0</span><button id="about" class="quiet">Fuentes y metodología</button></div></header>
+<main>
+<section class="map-region" aria-label="Mapa de las localidades">
+<div id="map"></div>
+<div class="map-search"><label for="locality">Localidad</label><select id="locality"><option value="">Seleccionar localidad</option></select><div class="map-actions"><button id="all">Todo Bogotá</button><button id="urban">Zona urbana</button></div></div>
+<div class="base-control"><button id="base" title="Disponible con conexión y servidor web">Activar mapa base</button><div id="basestatus" role="status">Límites administrativos</div></div>
+<div class="map-version">v1.0 · 19 dic. 2026</div><div class="map-key"><i></i> Localidades <i class="selected"></i> Selección</div>
+</section>
+<aside id="side" aria-label="Ficha de caracterización">
+<div class="panel-head"><div class="eyebrow" id="local-code">LOCALIDAD</div><h2 id="local-name"></h2><div class="panel-sub">Bogotá D.C. <span>·</span> Perfil territorial</div></div>
+<nav id="tabs" aria-label="Dimensiones de información" role="tablist"></nav>
+<div id="content" role="tabpanel" tabindex="0"></div>
+</aside>
+</main>
+<dialog id="sources"><div class="dialog-head"><h2>Fuentes y metodología</h2><button id="close-about" aria-label="Cerrar">×</button></div><p><strong>Versión 1.0 · Actualización del visor: 19 de diciembre de 2026.</strong> Los cortes de las fuentes se indican por dimensión.</p><p>Visor de consulta descriptiva de las 20 localidades. Datos importados del proyecto QGIS aportado; no se han recalculado los resultados electorales ni las estimaciones de encuestas.</p><dl><dt>Geometrías</dt><dd>Localidades Bogotá, exportación del proyecto QGIS. Código de localidad como identificador.</dd><dt>Demografía</dt><dd>DANE / SDP. Proyecciones 2026, no conteos censales. La población adulta no equivale al censo electoral.</dd><dt>Habitacional y socioeconomía</dt><dd>DANE / SDP, Encuesta Multipropósito 2025. Área urbana de cada localidad, excepto Sumapaz (UPL rural Sumapaz). * CVE superior al 15%: interpretar con cautela. Las cifras de Sumapaz se refieren a la unidad de cobertura indicada por la encuesta.</dd><dt>Institucional</dt><dd>SED (dic. 2025); SDIS, IDRD y SDG (archivos 2026); IDARTES (archivo 2022); SDS/REPS (jul. 2020, cruce espacial). Inventarios con cortes distintos; no representan cobertura efectiva ni operación actual. Se corrigieron valores booleanos de exportación contrastándolos con el CSV institucional.</dd><dt>Electoral</dt><dd>Registraduría, DIVIPOL y escrutinio presidencial 2026. Puestos ordinarios asignados a localidad; el censo asociado no equivale a residentes. No incluye puestos especiales sin localidad asignada.</dd></dl><p>Los datos se entregan como estaban en la base del proyecto y no se verificaron de nuevo contra todas las fuentes primarias. S/D indica dato no disponible.</p><p>Mapa base opcional: © OpenStreetMap contributors, sujeto a su <a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener">política de uso</a>.</p></dialog>
+<script src="vendor/leaflet.js"></script><script src="data/localidades.js"></script><script src="app.js"></script>
+</body></html>
